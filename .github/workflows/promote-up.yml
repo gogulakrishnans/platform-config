@@ -41,7 +41,7 @@ jobs:
     runs-on: [self-hosted, linux, "pool-${{ fromJson(needs.plan.outputs.plan).from.runnerPool }}"]
     environment: promote-export
     steps:
-      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
         with:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ vars.DEPLOYER_SERVICE_ACCOUNT }}   # promote-export environment: per-pool deployer
@@ -58,7 +58,7 @@ jobs:
     runs-on: [self-hosted, linux, pool-prod]
     environment: ${{ fromJson(needs.plan.outputs.plan).to.githubEnvironment }}   # required reviewers
     steps:
-      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
         with:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ fromJson(needs.plan.outputs.plan).publisher }}
@@ -72,7 +72,7 @@ jobs:
     runs-on: [self-hosted, linux, "pool-${{ fromJson(needs.plan.outputs.plan).to.runnerPool }}"]
     environment: promote-import
     steps:
-      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
         with:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ vars.DEPLOYER_SERVICE_ACCOUNT }}   # promote-import environment: per-pool deployer
